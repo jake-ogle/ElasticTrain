@@ -1,0 +1,45 @@
+services:
+  slurm-head:
+    image: elastictrain-slurm:latest
+    build: .
+    container_name: slurm-head
+    hostname: slurm-head
+    environment:
+      - ROLE=controller
+    volumes:
+      - ./slurm.conf:/etc/slurm/slurm.conf
+      - ./shared-data:/data
+    ports:
+      - "8265:8265"
+    networks:
+      - hpc-net
+
+  worker-1:
+    image: elastictrain-slurm:latest
+    build: .
+    container_name: worker-1
+    hostname: worker-1
+    environment:
+      - ROLE=worker
+    volumes:
+      - ./slurm.conf:/etc/slurm/slurm.conf
+      - ./shared-data:/data
+    networks:
+      - hpc-net
+
+  worker-2:
+    image: elastictrain-slurm:latest
+    build: .
+    container_name: worker-2
+    hostname: worker-2
+    environment:
+      - ROLE=worker
+    volumes:
+      - ./slurm.conf:/etc/slurm/slurm.conf
+      - ./shared-data:/data
+    networks:
+      - hpc-net
+
+networks:
+  hpc-net:
+    driver: bridge
